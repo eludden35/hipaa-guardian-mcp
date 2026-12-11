@@ -90,43 +90,45 @@ I can push to one branch, so the pull requests are sequential: each merges befor
 
 ### PR 1: a working server (phases 1 to 3)
 
+Status: done in pull request #3.
+
 **Phase 1: foundation**
 
-- [ ] Add `.gitignore`; stop tracking `node_modules/` and `dist/`.
-- [ ] Delete `build.js`, `smithery.json`, `smithery.yaml`, `SMITHERY_DEPLOYMENT.md`.
-- [ ] Rewrite `package.json`:
+- [x] Add `.gitignore`; stop tracking `node_modules/` and `dist/`.
+- [x] Delete `build.js`, `smithery.json`, `smithery.yaml`, `SMITHERY_DEPLOYMENT.md`.
+- [x] Rewrite `package.json`:
   - name, description, keywords, repository, MIT license
   - `"type": "module"`, `bin`, `files`, `engines`
   - `tsx` and `typescript` moved to dev dependencies
   - real `build`, `typecheck`, `test` and `dev` scripts
-- [ ] Take the server version from `package.json`, so there is one version number.
-- [ ] Upgrade `@modelcontextprotocol/sdk`, `zod`, `typescript`, `tsx` and `@types/node` to current releases; run `npm audit fix`.
-- [ ] Update `tsconfig.json` to `NodeNext` module resolution, `src/` to `dist/`.
+- [x] Take the server version from `package.json`, so there is one version number.
+- [x] Upgrade `@modelcontextprotocol/sdk`, `zod`, `typescript`, `tsx` and `@types/node` to current releases; run `npm audit fix`.
+- [x] Update `tsconfig.json` to `NodeNext` module resolution, `src/` to `dist/`.
 
 **Phase 2: server rebuild**
 
-- [ ] Move the six hard-coded checklists out of `server.ts` into topic files. Content is carried over unchanged in this PR; corrections come in PR 2.
-- [ ] Write `content/topics.json` and the loader. The loader validates the manifest at startup and exits with a clear stderr message if a topic file is missing or empty.
-- [ ] Register the three tools with `registerTool`, with titles, descriptions, flat input shapes and annotations.
-- [ ] Register resources, prompts and server instructions.
-- [ ] Append the sources, review date and notice to every guidance response.
-- [ ] Send all logging to stderr, and keep it to one startup line.
+- [x] Move the six hard-coded checklists out of `server.ts` into topic files. Content is carried over unchanged in this PR; corrections come in PR 2.
+- [x] Write `content/topics.json` and the loader. The loader validates the manifest at startup and exits with a clear stderr message if a topic file is missing or empty.
+- [x] Register the three tools with `registerTool`, with titles, descriptions, flat input shapes and annotations.
+- [x] Register resources, prompts and server instructions.
+- [x] Append the sources, review date and notice to every guidance response.
+- [x] Send all logging to stderr, and keep it to one startup line.
 
 **Phase 3: tests and CI**
 
-- [ ] In-memory client test: every tool, resource and prompt lists with a description and returns non-empty content.
-- [ ] Every topic id in the enum resolves, and every response ends with the footer.
-- [ ] Process test: spawn the built server from a different working directory and assert that every stdout line parses as JSON-RPC. This one test would have caught all three runtime bugs.
-- [ ] Content checks: manifest is valid, every topic has sources, and no `lastReviewed` date is older than 12 months.
-- [ ] GitHub Actions workflow: install, typecheck, build and test on Node 22 and 24.
-- [ ] Dependabot config for npm and Actions.
-- [ ] Rewrite the README to match the new server: what it is, how to run it from a clone, the tool, resource and prompt reference, and the disclaimer.
+- [x] In-memory client test: every tool, resource and prompt lists with a description and returns non-empty content.
+- [x] Every topic id in the enum resolves, and every response ends with the footer.
+- [x] Process test: spawn the built server from a different working directory and assert that every stdout line parses as JSON-RPC. This one test would have caught all three runtime bugs.
+- [x] Content checks: manifest is valid, every topic has sources, and no `lastReviewed` date is older than 12 months. The 15 carried-over topics have no review date yet and are on an explicit allowlist in the test; PR 2 empties it.
+- [x] GitHub Actions workflow: install, typecheck, build and test on Node 22 and 24.
+- [x] Dependabot config for npm and Actions.
+- [x] Rewrite the README to match the new server: what it is, how to run it from a clone, the tool, resource and prompt reference, and the disclaimer.
 
 Done when: a fresh clone passes `npm ci && npm run build && npm test`, and a real client can list and call everything from any working directory.
 
 ### PR 2: content corrections (phase 4)
 
-Fix every item in the corrections table below, add primary-source citations to each topic, and set each `lastReviewed` date. I will check each claim against the regulation text or the Federal Register and mark anything I could only confirm from secondary sources.
+Fix every item in the corrections table below, add primary-source citations to each topic, and set each `lastReviewed` date. Also confirm that every source link in `content/topics.json` resolves; PR 1 added them without being able to reach those sites. I will check each claim against the regulation text or the Federal Register and mark anything I could only confirm from secondary sources.
 
 Done when: every row in the table is resolved and every topic cites its sources.
 
