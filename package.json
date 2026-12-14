@@ -1,24 +1,50 @@
 {
-  "name": "ultimate-hipaa-guide-mcp-server",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node build.js",
-    "start": "node dist/server.js",
-    "dev": "tsx server.ts"
+  "name": "hipaa-guardian-mcp",
+  "version": "3.0.0",
+  "description": "MCP server that gives coding agents HIPAA guidance for building healthcare software",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "hipaa-guardian-mcp": "dist/index.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "files": [
+    "dist",
+    "content"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --import tsx --test \"test/*.test.ts\"",
+    "prepublishOnly": "npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eludden35/hipaa-guardian-mcp.git"
+  },
+  "homepage": "https://github.com/eludden35/hipaa-guardian-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/eludden35/hipaa-guardian-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "hipaa",
+    "healthcare",
+    "compliance",
+    "security"
+  ],
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.17.4",
-    "tsx": "^4.20.5",
-    "typescript": "^5.9.2",
-    "zod": "^3.25.76"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^24.3.0"
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }

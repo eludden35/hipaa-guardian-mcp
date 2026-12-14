@@ -1,211 +1,133 @@
-# HIPAA Compliance Guardian MCP Server
+# HIPAA Guardian MCP Server
 
-A Model Context Protocol (MCP) server that provides comprehensive HIPAA compliance guidance for developers building healthcare applications. This server offers expert knowledge and tools to help ensure your applications meet HIPAA Security and Privacy Rule requirements.
+A [Model Context Protocol](https://modelcontextprotocol.io/) server that gives coding agents reference guidance on HIPAA while they build healthcare software. It runs locally over stdio, needs no API keys, and sends nothing off your machine.
 
 <a href="https://glama.ai/mcp/servers/@eludden35/hipaa-guardian-mcp">
   <img width="380" height="200" src="https://glama.ai/mcp/servers/@eludden35/hipaa-guardian-mcp/badge" alt="HIPAA Guardian Server MCP server" />
 </a>
 
-## 🏥 What is HIPAA?
+> **Content status.** The guidance was carried over from an earlier version and has not yet been checked against primary sources. Some of it is known to be out of date, including the penalty figures. Every answer states its review status, and [`PLAN.md`](PLAN.md) lists the corrections under way.
 
-The Health Insurance Portability and Accountability Act (HIPAA) establishes national standards for protecting sensitive patient health information. This MCP server provides developers with:
+This server provides general guidance for developers. It is not legal advice, and using it does not make an application compliant.
 
-- **PHI Identification**: Determine if your data constitutes Protected Health Information
-- **Security Requirements**: Understand encryption and technical safeguard requirements
-- **Business Associate Rules**: Navigate third-party vendor compliance
-- **Communication Guidelines**: Learn compliant notification and messaging practices
-- **Safeguards Checklist**: Comprehensive technical and physical safeguard requirements
+## What it provides
 
-## 🚀 Quick Start
+### Tools
 
-### Prerequisites
+| Tool | Input | Returns |
+|---|---|---|
+| `list_topics` | none | Every topic's id, summary and review status |
+| `get_guidance` | `topic` | The full guidance for one topic, with its sources and review status |
+| `search_guidance` | `query`, optional `limit` (1 to 10, default 5) | The best-matching sections across all topics |
 
-- Node.js 18+ 
-- npm or yarn
+All three are read-only.
 
-### Installation
+### Topics
 
-1. **Clone and install dependencies:**
-   ```bash
-   git clone <your-repo-url>
-   cd ultimate-hipaa-guide
-   npm install
-   ```
+| Id | Covers |
+|---|---|
+| `applicability` | A three-question test for whether an application is subject to HIPAA |
+| `overview` | The main HIPAA rules and patient rights |
+| `definitions` | Protected Health Information and de-identification |
+| `compliance-roadmap` | Six organizational steps toward compliance |
+| `security-rule` | Administrative, physical and technical safeguards |
+| `architecture-decisions` | Cloud shared responsibility, and building versus outsourcing controls |
+| `mobile-and-wearables` | Storage, transmission and notifications on mobile devices |
+| `secure-coding` | A checklist for code that touches PHI |
+| `api-security` | A general API security checklist |
+| `pii-handling` | A checklist for personal data that is not PHI |
+| `vendor-vetting` | Questions to ask a vendor before sending it PHI |
+| `breach-response` | What to do after a suspected breach |
+| `penalties` | Civil penalty tiers and criminal liability |
+| `validation-and-audits` | Why there is no HIPAA certification, and how audits are used |
+| `privacy-policy-and-npp` | The sections a privacy policy should cover |
 
-2. **Run the server:**
-   ```bash
-   npx tsx server.ts
-   ```
+### Resources
 
-3. **Connect to your MCP client:**
-   Add this server to your MCP client configuration (e.g., Claude Desktop, Ollama, etc.)
+Each topic is also available as a Markdown resource at `hipaa://topics/<id>`, for clients that attach resources to a conversation.
 
-## 🛠️ Available Tools
+### Prompts
 
-### 1. `confirmIfDataIsPHI`
-**Purpose**: Determine if specific data types constitute Protected Health Information (PHI)
+| Prompt | Arguments | What it does |
+|---|---|---|
+| `hipaa_applicability_check` | `appDescription` | Walks an application through the applicability test |
+| `hipaa_code_review` | optional `focus` | Reviews code point by point against the secure coding checklist |
+| `breach_response_walkthrough` | optional `situation` | Steps through the breach response checklist |
 
-**Input**: 
-- `dataType` (string): Description of the data (e.g., "patient name and diagnosis", "step count")
+`hipaa_code_review` is a self-review aid. It does not verify code or certify compliance.
 
-**Use Case**: When you need to determine if your app's data collection requires HIPAA compliance
+## Install
 
-### 2. `checkDataEncryptionRequirements`
-**Purpose**: Get specific encryption requirements from the HIPAA Security Rule
-
-**Input**: None required
-
-**Use Case**: Understanding technical safeguards for data protection
-
-### 3. `getBusinessAssociateRules`
-**Purpose**: Learn about Business Associate compliance requirements
-
-**Input**: None required
-
-**Use Case**: When working with third-party vendors or cloud services
-
-### 4. `getNotificationAndCommunicationRules`
-**Purpose**: Understand compliant communication methods
-
-**Input**: None required
-
-**Use Case**: Implementing user notifications, emails, or push notifications
-
-### 5. `getSafeguardsChecklist`
-**Purpose**: Get comprehensive technical and physical safeguard requirements
-
-**Input**: None required
-
-**Use Case**: Building a compliance checklist for your application
-
-## 📋 Example Usage
-
-### Scenario: Building a Fitness App with Health Data
-
-```typescript
-// Check if step count data requires HIPAA compliance
-const phiCheck = await confirmIfDataIsPHI({
-  dataType: "user step count and heart rate data"
-});
-
-// Get encryption requirements
-const encryptionRules = await checkDataEncryptionRequirements();
-
-// Check notification compliance
-const notificationRules = await getNotificationAndCommunicationRules();
-```
-
-### Scenario: Healthcare Provider Integration
-
-```typescript
-// Understand Business Associate requirements
-const baRules = await getBusinessAssociateRules();
-
-// Get comprehensive safeguards
-const safeguards = await getSafeguardsChecklist();
-```
-
-## 🏗️ Architecture
-
-```
-┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
-│   MCP Client    │◄──►│  HIPAA Guardian  │◄──►│ hipaa-content   │
-│   (Claude,      │    │   MCP Server     │    │ .json           │
-│    Ollama, etc) │    │                  │    │ (Knowledge      │
-└─────────────────┘    └──────────────────┘    │  Base)          │
-                                               └─────────────────┘
-```
-
-## 📚 Knowledge Base
-
-The server uses a comprehensive HIPAA knowledge base (`hipaa-content.json`) containing:
-
-- **HIPAA Basics**: What is HIPAA and who it applies to
-- **Security Rule**: Technical, physical, and administrative safeguards
-- **Mobile Applications**: Specific guidance for mobile health apps
-- **Developer Considerations**: Practical implementation advice
-- **Business Associates**: Third-party vendor requirements
-
-## 🔧 Development
-
-### Project Structure
-```
-ultimate-hipaa-guide/
-├── server.ts              # Main MCP server implementation
-├── hipaa-content.json     # HIPAA knowledge base
-├── package.json           # Dependencies and scripts
-└── README.md             # This file
-```
-
-### Adding New Tools
-
-1. **Define the tool schema:**
-   ```typescript
-   server.tool(
-     'yourToolName',
-     {
-       description: 'What your tool does',
-       schema: z.object({
-         // Define your input parameters
-       }),
-     },
-     async (args) => {
-       return {
-         content: [{
-           type: 'text',
-           text: 'Your response here'
-         }]
-       };
-     }
-   );
-   ```
-
-2. **Update the knowledge base** in `hipaa-content.json` if needed
-
-### Running in Development
+The server is not on npm yet, so run it from a clone. It needs Node.js 22 or newer.
 
 ```bash
-# Install dependencies
-npm install
-
-# Run with TypeScript
-npx tsx server.ts
-
-# Or build and run
+git clone https://github.com/eludden35/hipaa-guardian-mcp.git
+cd hipaa-guardian-mcp
+npm ci
 npm run build
-node dist/server.js
 ```
 
-## 🛡️ Security Considerations
+Then point your MCP client at `dist/index.js`, using the absolute path to your clone.
 
-- This server provides **guidance only** and should not be considered legal advice
-- Always consult with qualified legal professionals for compliance matters
-- The knowledge base is based on current HIPAA regulations but may not reflect recent changes
-- Implement security measures appropriate for your specific use case
+**Claude Code**
 
-## 🤝 Contributing
+```bash
+claude mcp add hipaa-guardian -- node /absolute/path/to/hipaa-guardian-mcp/dist/index.js
+```
 
-1. Fork the repository
-2. Create a feature branch
-3. Add your improvements
-4. Update the knowledge base if needed
-5. Submit a pull request
+**Claude Desktop and other clients that use an `mcpServers` config**
 
-## 📄 License
+```json
+{
+  "mcpServers": {
+    "hipaa-guardian": {
+      "command": "node",
+      "args": ["/absolute/path/to/hipaa-guardian-mcp/dist/index.js"]
+    }
+  }
+}
+```
 
-[Add your license here]
+## Development
 
-## ⚖️ Disclaimer
+```bash
+npm run dev         # run from source
+npm run typecheck   # type-check src and test
+npm test            # build, then run the test suite
+```
 
-This MCP server provides educational information about HIPAA compliance for developers. It is not intended as legal advice. Always consult with qualified legal professionals for specific compliance requirements and legal matters related to your application.
+```
+src/
+  index.ts        entry point: stdio transport, logs to stderr only
+  server.ts       registers tools, resources and prompts
+  content.ts      loads, validates, renders and searches topics
+content/
+  topics.json     id, title, summary, review date and sources for each topic
+  <id>.md         one Markdown file per topic
+test/
+```
 
-## 🔗 Resources
+stdout carries the protocol stream, so nothing in `src/` may write to it. A test runs the built server and fails if any stdout line is not JSON-RPC.
 
-- [HHS HIPAA Information](https://www.hhs.gov/hipaa/index.html)
+### Adding or changing a topic
+
+1. Edit `content/<id>.md`, or add a new file that starts with a `# ` heading.
+2. Update the entry in `content/topics.json`. Set `lastReviewed` to the date you checked the text against its sources, and list those sources.
+3. Add new topics to the table above.
+4. Run `npm test`.
+
+The tests fail if a topic has no sources, if a new topic has no review date, or if a review date is more than a year old.
+
+## Reporting a content error
+
+If something here is wrong or out of date, please [open an issue](https://github.com/eludden35/hipaa-guardian-mcp/issues) with a link to the regulation or official guidance that shows it.
+
+## Resources
+
+- [HHS: HIPAA for Professionals](https://www.hhs.gov/hipaa/for-professionals/index.html)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
-- [MCP SDK Documentation](https://github.com/modelcontextprotocol/sdk)
+- [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk)
 
----
+## License
 
-**Built with ❤️ for the healthcare developer community**
-# hipaa-guardian-mcp
+[MIT](LICENSE)
