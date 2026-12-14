@@ -128,9 +128,18 @@ Done when: a fresh clone passes `npm ci && npm run build && npm test`, and a rea
 
 ### PR 2: content corrections (phase 4)
 
-Fix every item in the corrections table below, add primary-source citations to each topic, and set each `lastReviewed` date. Also confirm that every source link in `content/topics.json` resolves; PR 1 added them without being able to reach those sites. I will check each claim against the regulation text or the Federal Register and mark anything I could only confirm from secondary sources.
+Status: done.
 
-Done when: every row in the table is resolved and every topic cites its sources.
+Every row in the corrections table below is resolved, every topic cites its sources inline, and each `lastReviewed` date is set. All 15 topics were rewritten against the text of 45 CFR Parts 102, 160 and 164 as published in the eCFR on 10 December 2026, 42 U.S.C. 1320d-5 and 1320d-6, Pub. L. 116-321 and the Federal Register documents they cite.
+
+Found along the way, and not in the original plan: HHS published a Privacy Rule final rule on 19 November 2026 (91 FR 74848), effective 19 January 2027 with compliance required by 19 July 2027. It shortens the access deadline to 15 calendar days, removes the Notice of Privacy Practices acknowledgment and changes the notice's content. The `overview` and `privacy-policy-and-npp` topics now cover it, and PR 3's `patient-access` and `regulatory-watch` topics will cover it in full.
+
+What was confirmed how:
+
+- **Regulation text, statutes and Federal Register documents:** read directly.
+- **Source links on ecfr.gov:** built from the eCFR's own hierarchy data, because the site blocks automated page requests.
+- **Source links on hhs.gov, ftc.gov and federalregister.gov:** confirmed through search results or the Federal Register's API, because those sites also block automated page requests. I did not load the pages themselves.
+- **From secondary sources only:** the pre-inflation amounts of OCR's 2019 lower annual caps ($25,000, $100,000 and $250,000), and the April 2025 date of Android's Jetpack Security deprecation. The notice and the deprecation themselves are confirmed.
 
 ### PR 3: new topics (phase 5)
 
@@ -158,7 +167,7 @@ Done when: `npx -y hipaa-guardian-mcp` works on a machine that has never seen th
 
 ## Content corrections
 
-Citations are to 45 CFR unless noted.
+All of these were resolved in PR 2. Citations are to 45 CFR unless noted.
 
 | Topic | Problem | Fix |
 |---|---|---|
@@ -192,7 +201,7 @@ Citations are to 45 CFR unless noted.
 | `privacy-policy-and-npp` | Treats a privacy policy as the whole story. | Explain that covered entities also owe a Notice of Privacy Practices under 164.520. |
 | `secure-coding` | Missing PHI in logs, URLs, analytics and error trackers. | Add them, with test-data rules pointing to the new topic. |
 
-Penalty figures to verify against the Federal Register before publishing. These are the 2025 levels, published 28 January 2026 and unchanged for 2026:
+Penalty figures, confirmed against the table at 45 CFR 102.3. These are the 2025 adjustment, published 28 January 2026 (91 FR 3666):
 
 | Tier | Minimum | Maximum | Calendar-year cap |
 |---|---|---|---|
@@ -200,8 +209,6 @@ Penalty figures to verify against the Federal Register before publishing. These 
 | 2. Reasonable cause | $1,461 | $73,011 | $2,190,294 |
 | 3. Willful neglect, corrected | $14,602 | $73,011 | $2,190,294 |
 | 4. Willful neglect, not corrected | $73,011 | $2,190,294 | $2,190,294 |
-
-The Tier 3 minimum is my calculation from the published multiplier, not a figure I found quoted.
 
 ## New topics
 
@@ -213,12 +220,12 @@ The Tier 3 minimum is my calculation from the published multiplier, not a figure
 | `test-data-and-environments` | No production PHI in development or test, synthetic data, and environment separation |
 | `business-associate-agreements` | What a BAA must contain, upstream and downstream BAAs, and subcontractor flow-down |
 | `audit-logging` | What to log, what to keep out of logs, retention and tamper resistance |
-| `patient-access` | The right of access for developers building patient-facing features, 164.524 |
-| `regulatory-watch` | The pending Security Rule overhaul (90 FR 898), the vacated 2024 reproductive health rule, and the 42 CFR Part 2 changes |
+| `patient-access` | The right of access for developers building patient-facing features, 164.524, including the 2026 changes: the 15-day deadline, fee limits and directing a copy to a designated person |
+| `regulatory-watch` | The 2026 Privacy Rule final rule (91 FR 74848) and its compliance dates, the pending Security Rule overhaul (90 FR 898), the vacated 2024 reproductive health rule, and the 42 CFR Part 2 changes |
 
 ## What I need from you
 
-1. **Merge each PR** before I start the next one.
+1. ~~Merge each PR before I start the next one.~~ You asked me to merge them myself, so I do, once CI passes.
 2. **A content reviewer.** I will cite primary sources, but someone qualified in HIPAA should read PRs 2 and 3 before the npm release. If you have nobody, say so and I will mark the release notes accordingly.
 3. **npm publishing.** Either publish the first release yourself or set up trusted publishing for the repo. I cannot do either from here.
 4. **Glama.** Refresh the listing after the release.
@@ -227,7 +234,7 @@ The Tier 3 minimum is my calculation from the published multiplier, not a figure
 ## Risks
 
 - **Dependency majors.** `typescript` and `zod` have both had major releases since the lockfile was written. My prototype ran on the current SDK and zod; the TypeScript upgrade is unverified until phase 1.
-- **Content accuracy.** Some of what I confirmed came from secondary sources. PR 2 checks each item against primary text and marks what it could not confirm.
+- **Content accuracy.** PR 2 checked the content against primary text; its status note above lists the two items confirmed only from secondary sources. That check is not a substitute for review by someone qualified in HIPAA.
 - **Prompts are not universal.** Some clients support only tools. The server instructions and the `secure-coding` topic cover the same ground for those clients.
 
 ## Not in this plan

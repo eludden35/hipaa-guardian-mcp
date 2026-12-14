@@ -3,146 +3,179 @@
     {
       "id": "applicability",
       "title": "Do I need to be HIPAA compliant?",
-      "summary": "A three-question test, with examples, for deciding whether an application is subject to HIPAA.",
-      "lastReviewed": null,
+      "summary": "A step-by-step test, with examples, for deciding whether an application is subject to HIPAA, and what applies if it is not.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "45 CFR 160.103 (definitions of covered entity and business associate)", "url": "https://www.ecfr.gov/current/title-45/section-160.103" },
-        { "label": "HHS: Covered Entities and Business Associates", "url": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html" }
+        { "label": "45 CFR 160.103 (definitions of covered entity, business associate and protected health information)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-A/section-160.103" },
+        { "label": "HHS: Covered Entities and Business Associates", "url": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html" },
+        { "label": "HHS: Resources for Mobile Health Apps Developers", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/health-apps/index.html" },
+        { "label": "78 FR 5566 (2013 Omnibus Rule; conduit exception at 5571-5572)", "url": "https://www.federalregister.gov/documents/2013/01/25/2013-01073/modifications-to-the-hipaa-privacy-security-enforcement-and-breach-notification-rules-under-the" },
+        { "label": "16 CFR Part 318 (FTC Health Breach Notification Rule)", "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-318" }
       ]
     },
     {
       "id": "overview",
       "title": "What is HIPAA?",
-      "summary": "The main HIPAA rules and amendments, and the rights patients have over their health information.",
-      "lastReviewed": null,
+      "summary": "The main HIPAA rules and amendments, including the 2026 Privacy Rule changes, and the rights individuals have over their health information.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "45 CFR Parts 160 and 164", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C" },
-        { "label": "HHS: HIPAA for Professionals", "url": "https://www.hhs.gov/hipaa/for-professionals/index.html" }
+        { "label": "45 CFR Part 164 (Security, Breach Notification and Privacy Rules)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164" },
+        { "label": "HHS: Summary of the HIPAA Privacy Rule", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html" },
+        { "label": "HHS: Summary of the HIPAA Security Rule", "url": "https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html" },
+        { "label": "91 FR 74848 (2026 Privacy Rule final rule)", "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce" }
       ]
     },
     {
       "id": "definitions",
       "title": "Key HIPAA terms",
-      "summary": "What counts as Protected Health Information (PHI), and the two methods of de-identification.",
-      "lastReviewed": null,
+      "summary": "Covered entity, business associate, PHI, ePHI, minimum necessary and other core terms, and the two methods of de-identification.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "45 CFR 160.103 (definitions)", "url": "https://www.ecfr.gov/current/title-45/section-160.103" },
-        { "label": "45 CFR 164.514 (de-identification)", "url": "https://www.ecfr.gov/current/title-45/section-164.514" }
+        { "label": "45 CFR 160.103 (definitions)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-A/section-160.103" },
+        { "label": "45 CFR 164.514 (de-identification)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.514" },
+        { "label": "HHS: Guidance Regarding Methods for De-identification of PHI", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html" }
       ]
     },
     {
       "id": "compliance-roadmap",
       "title": "Roadmap to HIPAA compliance",
-      "summary": "Six organizational steps: officials, risk analysis, remediation, policies, training and business associate agreements.",
-      "lastReviewed": null,
+      "summary": "Seven organizational steps: officials, risk analysis, risk management, policies, training, business associate agreements and ongoing evaluation.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "45 CFR 164.308 (administrative safeguards)", "url": "https://www.ecfr.gov/current/title-45/section-164.308" },
-        { "label": "45 CFR 164.530 (administrative requirements)", "url": "https://www.ecfr.gov/current/title-45/section-164.530" }
+        { "label": "45 CFR 164.308 (administrative safeguards)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308" },
+        { "label": "45 CFR 164.316 (policies, procedures and documentation)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.316" },
+        { "label": "45 CFR 164.530 (Privacy Rule administrative requirements)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.530" },
+        { "label": "NIST SP 800-66 Rev. 2: Implementing the HIPAA Security Rule", "url": "https://csrc.nist.gov/pubs/sp/800/66/r2/final" }
       ]
     },
     {
       "id": "security-rule",
       "title": "The HIPAA Security Rule",
-      "summary": "Administrative, physical and technical safeguards for electronic PHI, and what 'required' and 'addressable' mean.",
-      "lastReviewed": null,
+      "summary": "Administrative, physical and technical safeguards for electronic PHI, what 'required' and 'addressable' mean, and the pending proposal to change the rule.",
+      "lastReviewed": "2026-12-14",
       "sources": [
         { "label": "45 CFR Part 164, Subpart C (Security Rule)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C" },
-        { "label": "HHS: The Security Rule", "url": "https://www.hhs.gov/hipaa/for-professionals/security/index.html" }
+        { "label": "HHS: Summary of the HIPAA Security Rule", "url": "https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html" },
+        { "label": "NIST SP 800-66 Rev. 2: Implementing the HIPAA Security Rule", "url": "https://csrc.nist.gov/pubs/sp/800/66/r2/final" },
+        { "label": "90 FR 898 (2025 proposed rule to strengthen the Security Rule)", "url": "https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information" }
       ]
     },
     {
       "id": "architecture-decisions",
       "title": "Architecture decisions for compliant development",
-      "summary": "The cloud shared responsibility model, building versus outsourcing controls, and keeping PHI out of unintended places.",
-      "lastReviewed": null,
+      "summary": "Cloud shared responsibility, staying inside a provider's BAA, building versus buying controls, and keeping PHI out of unintended places.",
+      "lastReviewed": "2026-12-14",
       "sources": [
         { "label": "HHS: Guidance on HIPAA and Cloud Computing", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html" },
-        { "label": "45 CFR 164.502(b) (minimum necessary)", "url": "https://www.ecfr.gov/current/title-45/section-164.502" }
+        { "label": "45 CFR 164.502 (minimum necessary at (b); business associates at (e))", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.502" },
+        { "label": "45 CFR 164.308 (risk analysis and contingency plan)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308" }
       ]
     },
     {
       "id": "mobile-and-wearables",
       "title": "Mobile and wearable apps",
-      "summary": "Device storage, transmission, notifications, backend APIs and device-lock controls for mobile health apps.",
-      "lastReviewed": null,
+      "summary": "Device storage, transmission, notifications, sessions, third-party SDKs and sensor data for mobile and wearable health apps.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "45 CFR 164.312 (technical safeguards)", "url": "https://www.ecfr.gov/current/title-45/section-164.312" },
-        { "label": "OWASP Mobile Application Security", "url": "https://mas.owasp.org/" }
+        { "label": "45 CFR 164.312 (technical safeguards)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312" },
+        { "label": "OWASP Mobile Application Security Verification Standard", "url": "https://mas.owasp.org/MASVS/" },
+        { "label": "Android: Jetpack Security release notes (deprecation of the crypto library)", "url": "https://developer.android.com/jetpack/androidx/releases/security" },
+        { "label": "HHS: Resources for Mobile Health Apps Developers", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/health-apps/index.html" },
+        { "label": "78 FR 5566 (2013 Omnibus Rule; unencrypted email at the individual's request at 5634)", "url": "https://www.federalregister.gov/documents/2013/01/25/2013-01073/modifications-to-the-hipaa-privacy-security-enforcement-and-breach-notification-rules-under-the" }
       ]
     },
     {
       "id": "secure-coding",
       "title": "Secure coding checklist",
-      "summary": "Eight checks to apply to any code that touches PHI, from data minimization to dependency scanning.",
-      "lastReviewed": null,
+      "summary": "Twenty-five review questions for any change that touches PHI, covering access, encryption, leak paths, audit logging and test data.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "45 CFR 164.312 (technical safeguards)", "url": "https://www.ecfr.gov/current/title-45/section-164.312" }
+        { "label": "45 CFR 164.312 (technical safeguards)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312" },
+        { "label": "45 CFR 164.308 (administrative safeguards)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308" },
+        { "label": "HHS: Use of Online Tracking Technologies by HIPAA Covered Entities and Business Associates", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/hipaa-online-tracking/index.html" }
       ]
     },
     {
       "id": "api-security",
       "title": "API security checklist",
-      "summary": "A general checklist for securing backend APIs, based on OWASP practice. Not specific to HIPAA.",
-      "lastReviewed": null,
+      "summary": "A general checklist for securing backend APIs, based on the OWASP API Security Top 10. Not specific to HIPAA.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "OWASP API Security Project", "url": "https://owasp.org/www-project-api-security/" }
+        { "label": "OWASP API Security Top 10 (2023)", "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10" },
+        { "label": "OWASP API Security Project", "url": "https://owasp.org/www-project-api-security" }
       ]
     },
     {
       "id": "pii-handling",
       "title": "Handling personal data that is not PHI",
-      "summary": "A general checklist for personally identifiable information: inventory, minimization, access, encryption and deletion.",
-      "lastReviewed": null,
+      "summary": "A general checklist for personally identifiable information: inventory, minimization, access, retention, vendors and incident response.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "NIST SP 800-122: Guide to Protecting the Confidentiality of PII", "url": "https://csrc.nist.gov/pubs/sp/800/122/final" }
+        { "label": "NIST SP 800-122: Guide to Protecting the Confidentiality of PII", "url": "https://csrc.nist.gov/pubs/sp/800/122/final" },
+        { "label": "FTC: Health Breach Notification Rule", "url": "https://www.ftc.gov/legal-library/browse/rules/health-breach-notification-rule" }
       ]
     },
     {
       "id": "vendor-vetting",
       "title": "Vetting a vendor that will handle PHI",
-      "summary": "Seven questions to ask before sending PHI to a third-party service, starting with whether it will sign a BAA.",
-      "lastReviewed": null,
+      "summary": "What to check before sending PHI to a third-party service: the BAA and its scope, required terms, breach reporting, subcontractors and termination.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "45 CFR 164.504(e) (business associate contracts)", "url": "https://www.ecfr.gov/current/title-45/section-164.504" },
-        { "label": "HHS: Business Associates", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html" }
+        { "label": "45 CFR 164.504 (business associate contracts at (e))", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.504" },
+        { "label": "HHS: Business Associate Contracts (sample provisions)", "url": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html" },
+        { "label": "HHS: Privacy Rule guidance on Business Associates", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html" },
+        { "label": "HHS: Guidance on HIPAA and Cloud Computing", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html" }
       ]
     },
     {
       "id": "breach-response",
       "title": "Breach response checklist",
-      "summary": "What to do after discovering a possible breach of PHI: containment, risk assessment and notification deadlines.",
-      "lastReviewed": null,
+      "summary": "What to do after discovering a possible breach of PHI: deciding whether it is reportable, who must notify whom, and the deadlines.",
+      "lastReviewed": "2026-12-14",
       "sources": [
         { "label": "45 CFR Part 164, Subpart D (Breach Notification Rule)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D" },
-        { "label": "HHS: Breach Notification Rule", "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html" }
+        { "label": "HHS: Breach Notification Rule", "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html" },
+        { "label": "HHS: Submitting Notice of a Breach to the Secretary", "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/breach-reporting/index.html" },
+        { "label": "74 FR 19006 (HHS guidance on rendering PHI unusable, unreadable or indecipherable)", "url": "https://www.federalregister.gov/documents/2009/04/27/E9-9512/guidance-specifying-the-technologies-and-methodologies-that-render-protected-health-information" },
+        { "label": "HHS: Ransomware and HIPAA fact sheet", "url": "https://www.hhs.gov/hipaa/for-professionals/security/guidance/cybersecurity/ransomware-fact-sheet/index.html" }
       ]
     },
     {
       "id": "penalties",
       "title": "Fines and penalties",
-      "summary": "The four tiers of civil penalties, the factors that set the amount, and criminal liability.",
-      "lastReviewed": null,
+      "summary": "The four tiers of civil penalties with current amounts, the factors that set the amount, state enforcement and criminal liability.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "45 CFR 160.404 (amount of a civil money penalty)", "url": "https://www.ecfr.gov/current/title-45/section-160.404" },
-        { "label": "45 CFR 102.3 (inflation-adjusted penalty table)", "url": "https://www.ecfr.gov/current/title-45/section-102.3" }
+        { "label": "45 CFR 102.3 (inflation-adjusted penalty table)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-102/section-102.3" },
+        { "label": "45 CFR 160.404 (amount of a civil money penalty)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-D/section-160.404" },
+        { "label": "45 CFR 160.408 (factors considered in determining the amount)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-D/section-160.408" },
+        { "label": "84 FR 18151 (2019 notification of enforcement discretion on annual caps)", "url": "https://www.federalregister.gov/documents/2019/04/30/2019-08530/notification-of-enforcement-discretion-regarding-hipaa-civil-money-penalties" },
+        { "label": "42 U.S.C. 1320d-5 (civil penalties; state attorneys general)", "url": "https://www.govinfo.gov/link/uscode/42/1320d-5" },
+        { "label": "42 U.S.C. 1320d-6 (criminal penalties)", "url": "https://www.govinfo.gov/link/uscode/42/1320d-6" },
+        { "label": "Pub. L. 116-321 (recognized security practices)", "url": "https://www.govinfo.gov/link/plaw/116/public/321" }
       ]
     },
     {
       "id": "validation-and-audits",
       "title": "Who validates HIPAA compliance?",
-      "summary": "Why no official HIPAA certification exists, and how audits such as HITRUST and SOC 2 are used as evidence.",
-      "lastReviewed": null,
+      "summary": "Why no official HIPAA certification exists, who enforces the rules, and how audits and recognized security practices serve as evidence.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "HHS: Enforcement process", "url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/index.html" }
+        { "label": "HHS: Enforcement Process", "url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/enforcement-process/index.html" },
+        { "label": "Pub. L. 116-321 (recognized security practices)", "url": "https://www.govinfo.gov/link/plaw/116/public/321" },
+        { "label": "NIST SP 800-66 Rev. 2: Implementing the HIPAA Security Rule", "url": "https://csrc.nist.gov/pubs/sp/800/66/r2/final" },
+        { "label": "42 U.S.C. 1320d-5 (state attorneys general)", "url": "https://www.govinfo.gov/link/uscode/42/1320d-5" }
       ]
     },
     {
       "id": "privacy-policy-and-npp",
-      "title": "Privacy policy topics",
-      "summary": "The sections a user-facing privacy policy should cover. A structure guide, not a draft.",
-      "lastReviewed": null,
+      "title": "Privacy policies and the Notice of Privacy Practices",
+      "summary": "The HIPAA Notice of Privacy Practices that covered entities must provide, including the 2026 changes, and what a website or app privacy policy should cover.",
+      "lastReviewed": "2026-12-14",
       "sources": [
-        { "label": "45 CFR 164.520 (notice of privacy practices)", "url": "https://www.ecfr.gov/current/title-45/section-164.520" }
+        { "label": "45 CFR 164.520 (notice of privacy practices)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.520" },
+        { "label": "91 FR 74848 (2026 Privacy Rule final rule)", "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce" },
+        { "label": "HHS: 2026 final rule page", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/changes-support-coordinated-care-individual-engagement-reduce-regulatory-burdens-final-rule.html" }
       ]
     }
   ]

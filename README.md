@@ -6,7 +6,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io/) server that gives c
   <img width="380" height="200" src="https://glama.ai/mcp/servers/@eludden35/hipaa-guardian-mcp/badge" alt="HIPAA Guardian Server MCP server" />
 </a>
 
-> **Content status.** The guidance was carried over from an earlier version and has not yet been checked against primary sources. Some of it is known to be out of date, including the penalty figures. Every answer states its review status, and [`PLAN.md`](PLAN.md) lists the corrections under way.
+> **Content status.** Every topic was checked against the regulation text and the other sources it cites on 14 December 2026. Each answer lists those sources and that date. The check was not done by a lawyer or a HIPAA professional, so have someone qualified confirm anything you rely on.
 
 This server provides general guidance for developers. It is not legal advice, and using it does not make an application compliant.
 
@@ -16,8 +16,8 @@ This server provides general guidance for developers. It is not legal advice, an
 
 | Tool | Input | Returns |
 |---|---|---|
-| `list_topics` | none | Every topic's id, summary and review status |
-| `get_guidance` | `topic` | The full guidance for one topic, with its sources and review status |
+| `list_topics` | none | Every topic's id, summary and the date it was last checked |
+| `get_guidance` | `topic` | The full guidance for one topic, with its sources and the date it was last checked |
 | `search_guidance` | `query`, optional `limit` (1 to 10, default 5) | The best-matching sections across all topics |
 
 All three are read-only.
@@ -26,21 +26,21 @@ All three are read-only.
 
 | Id | Covers |
 |---|---|
-| `applicability` | A three-question test for whether an application is subject to HIPAA |
-| `overview` | The main HIPAA rules and patient rights |
-| `definitions` | Protected Health Information and de-identification |
-| `compliance-roadmap` | Six organizational steps toward compliance |
-| `security-rule` | Administrative, physical and technical safeguards |
-| `architecture-decisions` | Cloud shared responsibility, and building versus outsourcing controls |
-| `mobile-and-wearables` | Storage, transmission and notifications on mobile devices |
+| `applicability` | A step-by-step test for whether an application is subject to HIPAA, and what applies if it is not |
+| `overview` | The main HIPAA rules and amendments, and individuals' rights |
+| `definitions` | Covered entity, business associate, PHI and other core terms, and de-identification |
+| `compliance-roadmap` | Seven organizational steps toward compliance |
+| `security-rule` | Administrative, physical and technical safeguards, and which are required or addressable |
+| `architecture-decisions` | Cloud shared responsibility, staying inside a provider's BAA, and building versus buying controls |
+| `mobile-and-wearables` | Storage, transmission, notifications, sessions and SDKs on mobile and wearable devices |
 | `secure-coding` | A checklist for code that touches PHI |
 | `api-security` | A general API security checklist |
 | `pii-handling` | A checklist for personal data that is not PHI |
-| `vendor-vetting` | Questions to ask a vendor before sending it PHI |
-| `breach-response` | What to do after a suspected breach |
-| `penalties` | Civil penalty tiers and criminal liability |
-| `validation-and-audits` | Why there is no HIPAA certification, and how audits are used |
-| `privacy-policy-and-npp` | The sections a privacy policy should cover |
+| `vendor-vetting` | What to check before sending PHI to a vendor, starting with the BAA |
+| `breach-response` | What to do after a suspected breach: whether it is reportable, who notifies whom, and by when |
+| `penalties` | Civil penalty tiers with current amounts, state enforcement and criminal liability |
+| `validation-and-audits` | Why there is no HIPAA certification, who enforces the rules, and how audits are used |
+| `privacy-policy-and-npp` | The HIPAA Notice of Privacy Practices, and what a privacy policy should cover |
 
 ### Resources
 

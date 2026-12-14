@@ -1,39 +1,60 @@
-# A Step-by-Step Roadmap to HIPAA Compliance
+# A Roadmap to HIPAA Compliance
 
-Achieving HIPAA compliance is an ongoing process, not a one-time project. For a software development team, this journey can be broken down into a clear, manageable roadmap.
+Compliance is a continuing program, not a one-time project. For a software team it breaks down into the steps below. They apply to covered entities and business associates unless a step says otherwise.
 
-## Step 1: Appoint a Privacy and a Security Official
+## Step 1: Assign responsibility
 
-HIPAA requires you to formally designate a **Privacy Official** and a **Security Official**. In a small startup, one person may hold both roles. This person is responsible for developing, implementing, and overseeing all HIPAA-related policies and procedures. This is a mandatory first step to establish accountability.
+* **Security official.** Covered entities and business associates must each name one person responsible for security policies and procedures (45 CFR 164.308(a)(2)).
+* **Privacy official.** Covered entities must also name a privacy official and a contact for complaints (164.530(a)). The Privacy Rule does not require this of business associates, though someone still needs to own the privacy obligations in your BAAs.
 
-## Step 2: Conduct a Comprehensive Risk Analysis
+In a small company one person can hold both roles.
 
-You cannot protect against risks you don't understand. The HIPAA Security Rule mandates a thorough and accurate **Risk Analysis**. This involves:
-* **Identifying PHI**: Document every location where your application and company create, receive, maintain, or transmit e-PHI. This includes your database, log files, cloud storage, and internal collaboration tools.
-* **Identifying Threats and Vulnerabilities**: Brainstorm potential threats (e.g., ransomware attack, unauthorized employee access, stolen laptop) and vulnerabilities (e.g., unpatched software, weak passwords, lack of MFA).
-* **Assessing and Prioritizing Risks**: Evaluate the likelihood and potential impact of each identified risk and prioritize them for mitigation. This documented analysis is the foundation of your entire security program.
+## Step 2: Conduct a risk analysis
 
-## Step 3: Develop and Implement Remediation Plans
+The Security Rule requires an accurate and thorough assessment of the risks to the confidentiality, integrity and availability of the ePHI you hold (164.308(a)(1)(ii)(A)).
 
-Based on the risk analysis, create and implement a plan to address the identified vulnerabilities. This is where you implement the **Administrative, Physical, and Technical Safeguards** detailed in the Security Rule. Your plan will include action items like enabling multi-factor authentication, enforcing encryption, and developing secure coding practices.
+* **Find the ePHI.** Document everywhere it is created, received, stored or sent: databases, object storage, logs, backups, analytics, support tools, laptops and third-party services.
+* **Identify threats and vulnerabilities,** such as ransomware, stolen devices, misuse by insiders, unpatched software and weak authentication.
+* **Assess likelihood and impact** for each risk and rank them.
 
-## Step 4: Create and Document Policies and Procedures
+Write it down. This is the document OCR asks for first, and the rest of your program is measured against it.
 
-You must develop and maintain written policies and procedures that align with HIPAA's rules. Key documents include:
-* **Privacy and Security Policies**: Your official company stance on protecting PHI.
-* **Breach Notification Policy**: A step-by-step plan for what to do in the event of a data breach.
-* **Contingency and Disaster Recovery Plan**: How you will recover data and maintain operations in an emergency.
-* **Workforce Conduct Policies**: Rules for employees regarding workstation security, device usage, and PHI access.
+## Step 3: Manage the risks
 
-## Step 5: Train Your Entire Workforce
+Implement security measures that reduce the risks you found to a reasonable and appropriate level (164.308(a)(1)(ii)(B)). This is where the administrative, physical and technical safeguards in the `security-rule` topic are put in place. Record what you decided for each addressable specification and why.
 
-Every single member of your team who comes into contact with PHI—from developers to marketing to support staff—must receive training on HIPAA and your specific security policies. This is not a one-time event; training must be an ongoing process with annual refreshers and updates when policies change. Document all training sessions.
+## Step 4: Write policies and procedures
 
-## Step 6: Execute Business Associate Agreements (BAAs)
+Your policies must be written and must reflect what you actually do (164.316). At a minimum cover:
 
-You must have a signed BAA in place with all third-party vendors ("Business Associates") that will handle PHI on your behalf. This includes:
-* **Cloud Providers**: AWS, Google Cloud, Microsoft Azure.
-* **Email Providers**: Google Workspace, Microsoft 365.
-* **Customer Support Platforms**: Zendesk, etc.
+* access management, including how access is granted, reviewed and removed;
+* security incident response and breach notification;
+* a contingency plan: data backup, disaster recovery and emergency mode operation;
+* device and media handling, including disposal;
+* sanctions for workforce members who break the rules (164.308(a)(1)(ii)(C));
+* for covered entities, the Privacy Rule policies, including how individuals exercise their rights.
 
-A BAA is a legally binding contract that requires the vendor to uphold their HIPAA responsibilities. Do not use any service to handle PHI without a signed BAA.
+Keep policies and other required documentation for six years from when they were created or last in effect (164.316(b)(2)(i), 164.530(j)).
+
+## Step 5: Train your workforce
+
+* **Security awareness training** is required for all workforce members, including management (164.308(a)(5)).
+* **Privacy training** is required for a covered entity's workforce: for new members within a reasonable time of joining, and again when policies change materially (164.530(b)).
+
+HIPAA does not fix an interval. Annual training is the common practice and what auditors expect. Record who was trained and when.
+
+## Step 6: Put agreements in place
+
+A BAA is needed in both directions before PHI moves.
+
+* **Upstream.** If you are a business associate, sign a BAA with each covered entity, or each business associate, whose PHI you handle.
+* **Downstream.** Sign a BAA with every vendor that will create, receive, maintain or transmit PHI for you: cloud providers, email and messaging services, support and ticketing tools, analytics, error tracking and AI model providers.
+
+A downstream BAA must impose the same restrictions that apply to you (164.502(e), 164.504(e)). Do not send PHI to a service that will not sign one. Check which of a vendor's services its BAA actually covers, because it is often not all of them.
+
+## Step 7: Monitor, evaluate and repeat
+
+* **Review system activity** regularly: audit logs, access reports and incident tracking (164.308(a)(1)(ii)(D)).
+* **Evaluate** your safeguards periodically, and whenever your environment or operations change (164.308(a)(8)).
+* **Update the risk analysis** when you add systems, vendors or features that touch ePHI.
+* **Test** your contingency and incident response plans.

@@ -1,26 +1,33 @@
 # Who Validates HIPAA Compliance?
 
-A common and dangerous misconception is that an organization can be officially "HIPAA Certified." This is false.
+No one can make an organization officially "HIPAA certified". The idea is common and wrong.
 
-## The Core Rule: No Official Certification Exists
+## There is no official certification
 
-The U.S. Department of Health and Human Services (HHS) does **not** recognize, endorse, or offer any form of HIPAA certification program. The Office for Civil Rights (OCR), the division within HHS that enforces HIPAA, is the sole federal authority that determines if an organization is compliant. This determination is typically made during an audit or a breach investigation.
+HHS does not offer, recognize or endorse any HIPAA certification. A certificate from a private company shows that the company reviewed you. It carries no weight with regulators and does not shield you from enforcement.
 
-Any private company offering a "HIPAA Certification" is simply selling a certificate of their own creation, which holds no official weight with federal regulators.
+## Who enforces HIPAA
 
-## Demonstrating Compliance: Audits and Attestations
+* **The HHS Office for Civil Rights (OCR)** enforces the Privacy, Security and Breach Notification Rules. It investigates complaints and breach reports, conducts compliance reviews and audits, and imposes civil money penalties.
+* **State attorneys general** can bring civil actions in federal court for HIPAA violations affecting their residents (42 U.S.C. 1320d-5(d)).
+* **The Department of Justice** prosecutes criminal violations (42 U.S.C. 1320d-6).
 
-While you cannot be *certified*, you can—and should—*demonstrate* your compliance. The way modern technology organizations do this is by undergoing independent, third-party audits against established security frameworks.
+Compliance is judged when one of them looks, usually after a breach or a complaint. What they examine is your documentation: the risk analysis, policies, training records, BAAs and evidence that the safeguards operate.
 
-The goal of these audits is to produce a formal **attestation report**, which serves as powerful evidence to your partners, customers, and to the OCR that your organization has implemented a robust and mature security and privacy program that meets or exceeds HIPAA's requirements.
+## Demonstrating compliance
 
-### Common Frameworks for Validation:
+You cannot be certified, but you can produce evidence. Technology companies usually do this through an independent audit against an established security framework. The result is a report or certification you can show customers and, if needed, regulators.
 
-* **HITRUST CSF**: The Health Information Trust Alliance created a security and privacy framework that harmonizes multiple standards, including HIPAA. A HITRUST certification is highly respected in the healthcare industry as a gold standard for demonstrating due diligence.
-* **SOC 2 (System and Organization Controls)**: A SOC 2 Type 2 report is an audit of a company's security, availability, processing integrity, confidentiality, and privacy controls over a period of time. It can be mapped to the HIPAA Security Rule requirements to demonstrate compliance.
+* **HITRUST.** The HITRUST framework combines several standards, including HIPAA, into one set of controls. HITRUST certification is widely accepted by health care customers.
+* **SOC 2.** A SOC 2 Type 2 report is an auditor's examination of your controls over a period of time, against criteria for security and, optionally, availability, processing integrity, confidentiality and privacy. It can be mapped to the Security Rule.
+* **NIST guidance.** NIST SP 800-66 Revision 2 is a guide to implementing the Security Rule and a practical basis for a self-assessment.
 
-## The Role of the Third-Party Audit
+None of these is a HIPAA requirement, and none proves compliance by itself. Each covers security controls more fully than it covers the Privacy Rule.
 
-Engaging a third-party auditor is a best practice that shows a commitment to security and due diligence. The resulting report can be crucial during an OCR investigation following a breach. It proves that you have performed the required risk analyses and have had your safeguards independently evaluated.
+## Recognized security practices
 
-However, even with a clean audit report from a reputable firm, the **HHS/OCR retains the final authority** to find a violation. An attestation report is evidence, not a shield from liability.
+A 2021 amendment to the HITECH Act (Pub. L. 116-321) gives a concrete reason to adopt a recognized framework. When deciding on fines, audits and settlement terms, HHS must consider whether you had recognized security practices in place for at least the previous 12 months. These include the NIST Cybersecurity Framework and the practices published under section 405(d) of the Cybersecurity Act of 2015. Being able to show a year of documented practice can reduce the consequences of an incident.
+
+## What an audit report does and does not do
+
+An independent audit shows diligence and often satisfies customers' security reviews. It can support your position in an OCR investigation. It does not bind OCR, which makes its own findings. An audit report is evidence, not immunity.

@@ -42,7 +42,7 @@ describe('server', () => {
       const body = textOf(result);
       assert.ok(body.startsWith('# '), `${topic.id} starts with a heading`);
       assert.ok(body.includes('Sources:'), `${topic.id} lists sources`);
-      assert.match(body, /Content reviewed: \d{4}-\d{2}-\d{2}|not yet reviewed against primary sources/);
+      assert.match(body, /Last checked against the sources above: \d{4}-\d{2}-\d{2}/);
       assert.ok(body.endsWith(NOTICE), `${topic.id} ends with the notice`);
     }
   });
@@ -57,7 +57,7 @@ describe('server', () => {
       await client.callTool({ name: 'search_guidance', arguments: { query: 'push notification lock screen' } }),
     );
     assert.ok(body.includes('`mobile-and-wearables`'));
-    assert.ok(body.includes('Compliant User Notifications'));
+    assert.ok(body.includes('Notifications, email and SMS'));
     assert.ok(body.endsWith(NOTICE));
   });
 
@@ -94,7 +94,7 @@ describe('server', () => {
     for (const prompt of prompts) assert.ok(prompt.description, `${prompt.name} has a description`);
 
     const cases: [string, Record<string, string>, RegExp][] = [
-      ['hipaa_applicability_check', { appDescription: 'A scheduling app for dental offices' }, /dental offices[\s\S]*Core Compliance Test/],
+      ['hipaa_applicability_check', { appDescription: 'A scheduling app for dental offices' }, /dental offices[\s\S]*## The test/],
       ['hipaa_code_review', {}, /does not verify the code[\s\S]*Secure SDLC Checklist/],
       ['hipaa_code_review', { focus: 'the export endpoint' }, /Concentrate on: the export endpoint/],
       ['breach_response_walkthrough', {}, /Breach Response Checklist/],
