@@ -7,7 +7,7 @@ const INSTRUCTIONS = [
   'Consult it when a task involves patient or health data.',
   'Read the "applicability" topic to decide whether HIPAA applies, and the "secure-coding" topic before writing code that touches protected health information.',
   'Use search_guidance for specific questions.',
-  'The guidance is general and is not legal advice. Each answer states whether it has been reviewed against primary sources; pass that status on when you rely on it.',
+  'The guidance is general and is not legal advice. Each answer lists its sources and the date it was last checked against them; pass both on when you rely on it.',
 ].join(' ');
 
 const READ_ONLY = {

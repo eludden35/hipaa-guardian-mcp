@@ -1,42 +1,78 @@
-# The HIPAA Security Rule: An Actionable Guide
+# The HIPAA Security Rule
 
-The HIPAA Security Rule establishes the national standards for protecting electronic Protected Health Information (e-PHI). It's broken down into three categories of safeguards: Administrative, Physical, and Technical.
+The Security Rule (45 CFR Part 164, Subpart C) sets the standards for protecting electronic protected health information (ePHI). It applies to covered entities and to business associates.
 
-## 1. Administrative Safeguards
+## General requirements
 
-These are the policies and procedures that form the foundation of your security program.
+Under 45 CFR 164.306(a) you must:
 
-* **Security Management Process**: You must perform a **Risk Analysis** to identify potential risks and vulnerabilities to e-PHI. Based on this, you implement security measures to mitigate those risks. This is not a one-time task; it must be done periodically.
-* **Assigned Security Responsibility**: You must designate a single individual as the Security Official responsible for developing and implementing security policies.
-* **Workforce Security**: Implement procedures for authorizing and supervising employee access to e-PHI. This includes ensuring access is terminated when an employee leaves.
-* **Information Access Management**: Policies must ensure that your workforce can only access the e-PHI that is minimally necessary for their job functions.
-* **Security Awareness and Training**: All team members, including management, must receive ongoing security training.
-* **Contingency Plan**: You must have a data backup plan, a disaster recovery plan, and an emergency mode operation plan to ensure data availability in a crisis.
+* ensure the **confidentiality, integrity and availability** of all ePHI you create, receive, maintain or transmit;
+* protect against reasonably anticipated threats to its security or integrity;
+* protect against reasonably anticipated uses or disclosures the Privacy Rule does not permit;
+* ensure your workforce complies.
 
-## 2. Physical Safeguards
+The rule is flexible about how. You choose measures that are reasonable and appropriate for your size, capabilities, costs and risks (164.306(b)).
 
-These are measures to protect physical access to e-PHI, which primarily translates to how you manage infrastructure.
+## Required and addressable
 
-* **For Cloud Environments (AWS, Azure, Google Cloud)**: The cloud provider is responsible for the physical security of their data centers (e.g., facility access controls, secure hardware disposal). Your responsibility is documented in a **Business Associate Agreement (BAA)** with the provider.
-* **Your Responsibility in the Cloud**: You must securely configure the services you use. This includes implementing strict IAM policies, using private subnets (VPCs), and managing encryption keys.
-* **Workstation and Device Security**: This applies to all devices your team uses to access e-PHI (laptops, mobile phones). Policies must be in place for screen locks, proper data disposal before device recycling, and securing devices from theft.
+Each standard has implementation specifications marked **Required** or **Addressable** (164.306(d)).
 
-## 3. Technical Safeguards
+* **Required** specifications must be implemented.
+* **Addressable** does not mean optional. For each one you must assess whether it is reasonable and appropriate in your environment. If it is, implement it. If it is not, document why and implement an equivalent alternative where that is reasonable and appropriate.
 
-These are the technology-based controls you must implement in your application and infrastructure.
+Below, (R) marks a required specification and (A) an addressable one. A standard with no specifications listed is itself the requirement.
 
-* **Access Control**:
-    * **Unique User Identification (Required)**: Every user must have a unique username or ID. Shared accounts are not permitted.
-    * **Authentication (Required)**: You must verify that a person accessing e-PHI is who they claim to be. Best practice is to implement multi-factor authentication (MFA).
-    * **Automatic Logoff (Addressable)**: The application should automatically log users out after a period of inactivity to prevent unauthorized access from an unattended session.
-* **Audit Controls (Required)**: Your application must generate and retain logs that record all activity involving e-PHI. These logs should capture who accessed the data, what they accessed, and when. This is crucial for security incident investigations.
-* **Integrity Controls (Required)**: You must have measures to ensure that e-PHI is not improperly altered or destroyed. This can be achieved using checksums or other data validation methods during transmission and storage.
-* **Transmission Security (Required)**: Any e-PHI sent over a network must be encrypted in transit. This means using TLS 1.2+ for all API calls and network connections.
+## Administrative safeguards (164.308)
 
-## Required vs. Addressable Specifications
+* **Security management process.** Risk analysis (R), risk management (R), sanction policy (R), information system activity review (R). The risk analysis must be accurate and thorough, and it underpins everything else.
+* **Assigned security responsibility.** Name a security official.
+* **Workforce security.** Authorization and supervision (A), workforce clearance (A), termination procedures (A).
+* **Information access management.** Access authorization (A), access establishment and modification (A).
+* **Security awareness and training,** for all workforce members including management. Security reminders (A), protection from malicious software (A), log-in monitoring (A), password management (A).
+* **Security incident procedures.** Response and reporting (R): identify, respond to, mitigate and document incidents.
+* **Contingency plan.** Data backup plan (R), disaster recovery plan (R), emergency mode operation plan (R), testing and revision (A), applications and data criticality analysis (A).
+* **Evaluation.** Periodically evaluate how well your safeguards meet the rule, and again when your environment or operations change.
+* **Business associate contracts.** Written contract or other arrangement (R) with each business associate, and between a business associate and each subcontractor.
 
-* **Required**: These specifications must be implemented as stated.
-* **Addressable**: This does **not** mean optional. For each addressable specification, you must:
-    1.  Assess if it's a reasonable and appropriate safeguard in your specific environment.
-    2.  If it is, you **must** implement it.
-    3.  If it is not, you **must document why** and implement an **equivalent alternative measure**.
+## Physical safeguards (164.310)
+
+* **Facility access controls.** Contingency operations (A), facility security plan (A), access control and validation (A), maintenance records (A).
+* **Workstation use** and **workstation security.**
+* **Device and media controls.** Disposal (R), media re-use (R), accountability (A), data backup and storage (A).
+
+In a cloud environment the provider covers the data center under its BAA. You remain responsible for the devices your workforce uses and for how you dispose of media.
+
+## Technical safeguards (164.312)
+
+* **Access control.** Unique user identification (R), emergency access procedure (R), automatic logoff (A), encryption and decryption (A).
+* **Audit controls.** Record and examine activity in systems that contain or use ePHI.
+* **Integrity.** Mechanism to authenticate ePHI (A), meaning a way to confirm it has not been altered or destroyed without authorization.
+* **Person or entity authentication.** Verify that whoever seeks access is who they claim to be.
+* **Transmission security.** Integrity controls (A), encryption (A).
+
+## Organizational requirements and documentation
+
+* **Business associate contracts** (164.314(a)) must require the business associate to comply with the Security Rule, to flow the same terms down to subcontractors, and to report security incidents, including breaches, to the covered entity.
+* **Policies and procedures** (164.316(a)) must be reasonable, appropriate and written.
+* **Documentation** (164.316(b)) must be kept for six years from when it was created or last in effect, whichever is later, and reviewed and updated as things change.
+
+## What this means in practice
+
+* **Encrypt ePHI at rest and in transit.** Both are addressable, so the rule allows a documented alternative. In practice no alternative is easier to defend than encryption, and properly encrypted data is exempt from breach notification. Use TLS 1.2 or later in transit.
+* **Use multi-factor authentication.** The rule requires authentication without naming a method. MFA is the expected way to meet it for remote and privileged access.
+* **Give every user their own account.** Shared logins defeat unique user identification and make audit logs useless.
+* **Log access to ePHI and review the logs.** Recording activity and reviewing it are both requirements.
+* **Do the risk analysis and keep it current.** Missing or stale risk analysis is a common finding in HHS enforcement actions.
+
+## Proposed changes
+
+In January 2025 HHS proposed a major revision of the Security Rule (90 FR 898). Among other things it would:
+
+* remove the distinction between required and addressable specifications, with limited exceptions;
+* require encryption of ePHI at rest and in transit;
+* require multi-factor authentication;
+* require a written technology asset inventory and network map;
+* require vulnerability scanning at least every six months and penetration testing at least every twelve;
+* require the ability to restore certain systems and data within 72 hours.
+
+As of December 2026 this is still a proposal. It has not been finalized, and the current rule described above is the law. Building to the proposed requirements now is a reasonable way to avoid rework.

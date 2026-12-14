@@ -12,29 +12,6 @@ import {
   splitSections,
 } from '../src/content.js';
 
-/**
- * Topics carried over from the original server that have not yet been checked
- * against primary sources. Adding a topic here is a deliberate act; the content
- * corrections work empties this list.
- */
-const KNOWN_UNREVIEWED = new Set([
-  'applicability',
-  'overview',
-  'definitions',
-  'compliance-roadmap',
-  'security-rule',
-  'architecture-decisions',
-  'mobile-and-wearables',
-  'secure-coding',
-  'api-security',
-  'pii-handling',
-  'vendor-vetting',
-  'breach-response',
-  'penalties',
-  'validation-and-audits',
-  'privacy-policy-and-npp',
-]);
-
 const MAX_REVIEW_AGE_DAYS = 365;
 
 function tempContentDir(files: Record<string, string>): URL {
@@ -66,10 +43,18 @@ describe('content', () => {
     for (const topic of topics) assert.match(topic.body, /^# \S/, topic.id);
   });
 
-  it('only leaves a topic unreviewed when it is on the known list', () => {
+  it('has a review date for every topic', () => {
     const unreviewed = topics.filter((topic) => topic.lastReviewed === null).map((topic) => topic.id);
-    const unexpected = unreviewed.filter((id) => !KNOWN_UNREVIEWED.has(id));
-    assert.deepEqual(unexpected, [], 'new topics must be reviewed before they are added');
+    assert.deepEqual(unreviewed, [], 'check a topic against its sources before adding it');
+  });
+
+  it('only refers to topics that exist', () => {
+    const ids = new Set(topics.map((topic) => topic.id));
+    for (const topic of topics) {
+      for (const [, id] of topic.body.matchAll(/`([a-z0-9-]+)` topics?\b/g)) {
+        assert.ok(id && ids.has(id), `${topic.id} refers to a missing topic: ${id}`);
+      }
+    }
   });
 
   it('has no review older than a year', () => {

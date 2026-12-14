@@ -95,8 +95,8 @@ export function loadContent(dir: URL = DEFAULT_CONTENT_DIR): Topic[] {
 
 function reviewLine(topic: TopicMeta): string {
   return topic.lastReviewed === null
-    ? 'Review status: not yet reviewed against primary sources. It may contain errors or outdated figures.'
-    : `Content reviewed: ${topic.lastReviewed}`;
+    ? 'Review status: not yet checked against primary sources. It may contain errors or outdated figures.'
+    : `Last checked against the sources above: ${topic.lastReviewed}.`;
 }
 
 function footer(topic: TopicMeta): string {
@@ -112,7 +112,7 @@ export function renderTopic(topic: Topic): string {
 }
 
 export function reviewStatus(topic: TopicMeta): string {
-  return topic.lastReviewed === null ? 'not yet reviewed' : `reviewed ${topic.lastReviewed}`;
+  return topic.lastReviewed === null ? 'not yet checked against sources' : `checked against sources ${topic.lastReviewed}`;
 }
 
 const HEADING = /^#{1,6}\s+(.*)$/;
