@@ -6,6 +6,7 @@ const INSTRUCTIONS = [
   'HIPAA Guardian is a reference on HIPAA for developers building software that may handle health information.',
   'Consult it when a task involves patient or health data.',
   'Read the "applicability" topic to decide whether HIPAA applies, and the "secure-coding" topic before writing code that touches protected health information.',
+  'The "regulatory-watch" topic lists recent and pending rule changes.',
   'Use search_guidance for specific questions.',
   'The guidance is general and is not legal advice. Each answer lists its sources and the date it was last checked against them; pass both on when you rely on it.',
 ].join(' ');

@@ -75,4 +75,4 @@ In January 2025 HHS proposed a major revision of the Security Rule (90 FR 898). 
 * require vulnerability scanning at least every six months and penetration testing at least every twelve;
 * require the ability to restore certain systems and data within 72 hours.
 
-As of December 2026 this is still a proposal. It has not been finalized, and the current rule described above is the law. Building to the proposed requirements now is a reasonable way to avoid rework.
+As of December 2026 this is still a proposal. It has not been finalized, and the current rule described above is the law. Building to the proposed requirements now is a reasonable way to avoid rework. The `regulatory-watch` topic tracks its status.

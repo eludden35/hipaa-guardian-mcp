@@ -61,6 +61,19 @@ describe('server', () => {
     assert.ok(body.endsWith(NOTICE));
   });
 
+  it('search_guidance reaches the newer topics', async () => {
+    const cases: [string, string][] = [
+      ['prompt injection agent tools', 'ai-and-llm'],
+      ['synthetic data staging snapshot', 'test-data-and-environments'],
+      ['advertising pixel session replay', 'third-party-sdks-and-tracking'],
+      ['15 calendar days access request', 'patient-access'],
+    ];
+    for (const [query, id] of cases) {
+      const body = textOf(await client.callTool({ name: 'search_guidance', arguments: { query, limit: 3 } }));
+      assert.ok(body.includes(`\`${id}\``), `"${query}" should find ${id}`);
+    }
+  });
+
   it('search_guidance honours the limit', async () => {
     const body = textOf(
       await client.callTool({ name: 'search_guidance', arguments: { query: 'encryption', limit: 2 } }),

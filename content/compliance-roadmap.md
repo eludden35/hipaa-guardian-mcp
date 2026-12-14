@@ -45,7 +45,7 @@ HIPAA does not fix an interval. Annual training is the common practice and what 
 
 ## Step 6: Put agreements in place
 
-A BAA is needed in both directions before PHI moves.
+A BAA is needed in both directions before PHI moves. See the `business-associate-agreements` topic.
 
 * **Upstream.** If you are a business associate, sign a BAA with each covered entity, or each business associate, whose PHI you handle.
 * **Downstream.** Sign a BAA with every vendor that will create, receive, maintain or transmit PHI for you: cloud providers, email and messaging services, support and ticketing tools, analytics, error tracking and AI model providers.

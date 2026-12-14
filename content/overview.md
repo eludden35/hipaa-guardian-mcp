@@ -15,7 +15,7 @@ HIPAA binds covered entities and business associates. The `applicability` topic 
 
 * **The HITECH Act of 2009** created the breach notification requirement, raised penalties and made business associates directly liable.
 * **The Omnibus Rule of 2013** (78 FR 5566) implemented most of HITECH. It extended business associate status to subcontractors and set the current breach standard.
-* **The 2026 Privacy Rule final rule** (91 FR 74848, published 19 November 2026) changes the right of access and the Notice of Privacy Practices, among other things. It takes effect on 19 January 2027 and compliance is required by 19 July 2027. Until then the existing requirements apply.
+* **The 2026 Privacy Rule final rule** (91 FR 74848, published 19 November 2026) changes the right of access and the Notice of Privacy Practices, among other things. It takes effect on 19 January 2027 and compliance is required by 19 July 2027. Until then the existing requirements apply. The `regulatory-watch` topic summarizes it.
 
 A proposal to overhaul the Security Rule (90 FR 898, January 2025) has not been finalized. See the `security-rule` topic.
 
@@ -23,7 +23,7 @@ A proposal to overhaul the Security Rule (90 FR 898, January 2025) has not been 
 
 The Privacy Rule gives individuals these rights. A covered entity owes them directly. A business associate usually supports them under its BAA, so software that holds PHI needs to make each one possible.
 
-* **Access** (45 CFR 164.524). An individual can inspect and get a copy of their PHI in a designated record set, in the form and format they ask for if it is readily producible. The covered entity must act within 30 days, with one 30-day extension. From 19 July 2027 the deadline is 15 calendar days, with one 30-day extension.
+* **Access** (45 CFR 164.524). An individual can inspect and get a copy of their PHI in a designated record set, in the form and format they ask for if it is readily producible. The covered entity must act within 30 days, with one 30-day extension. From 19 July 2027 the deadline is 15 calendar days, with one 30-day extension. See the `patient-access` topic.
 * **Amendment** (164.526). An individual can ask for their records to be corrected.
 * **Accounting of disclosures** (164.528). An individual can get a list of certain disclosures made in the previous six years.
 * **Restrictions** (164.522(a)). An individual can ask for limits on uses and disclosures. The covered entity may refuse most such requests. It must agree not to tell a health plan about an item or service the individual paid for in full.

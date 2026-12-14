@@ -28,19 +28,19 @@ Questions to ask of any feature or change that touches PHI. Each maps to a Secur
 13. **Logs.** Are application logs, traces and metrics free of PHI?
 14. **URLs.** Are identifiers and PHI kept out of URLs and query strings, which end up in logs, browser history and referrer headers?
 15. **Errors.** Do error messages and error-tracking reports omit PHI? For example, "User jane@example.com not found" discloses information, and "Invalid username or password" does not.
-16. **Analytics and tracking.** Is PHI kept out of analytics events, tag managers, pixels and session replay?
+16. **Analytics and tracking.** Is PHI kept out of analytics events, tag managers, pixels and session replay? See the `third-party-sdks-and-tracking` topic.
 17. **Notifications.** Are emails, SMS and push notifications free of PHI unless the individual has asked otherwise?
-18. **AI services.** Is PHI sent only to model providers that have signed a BAA, and under settings the BAA covers?
+18. **AI services.** Is PHI sent only to model providers that have signed a BAA, and under settings the BAA covers? See the `ai-and-llm` topic.
 
 ## Records and recovery
 
-19. **Audit logging.** Does the code record who did what to which record and when, for reads as well as writes (164.312(b))? Are the logs protected from alteration, and does someone review them (164.308(a)(1)(ii)(D))? HIPAA sets no retention period for audit logs. The six-year rule applies to required documentation (164.316(b)(2)(i)). Many organizations keep audit logs for six years to match, and your risk analysis should set the period.
+19. **Audit logging.** Does the code record who did what to which record and when, for reads as well as writes (164.312(b))? Are the logs protected from alteration, and does someone review them (164.308(a)(1)(ii)(D))? HIPAA sets no retention period for audit logs. The six-year rule applies to required documentation (164.316(b)(2)(i)). Many organizations keep audit logs for six years to match, and your risk analysis should set the period. See the `audit-logging` topic.
 20. **Backup and recovery.** Is new PHI storage covered by backups, and has restoring it been tested (164.308(a)(7))?
 21. **Deletion and disposal.** Can PHI be deleted or returned when retention ends or a contract terminates, including from backups and vendor systems (164.310(d)(2)(i), 164.504(e)(2)(ii)(J))?
 
 ## Development practice
 
-22. **Test data.** Do development, test and demonstration environments use synthetic or de-identified data instead of production PHI (164.514(b))?
+22. **Test data.** Do development, test and demonstration environments use synthetic or de-identified data instead of production PHI (164.514(b))? See the `test-data-and-environments` topic.
 23. **Input handling.** Are inputs validated, and outputs encoded, to prevent injection?
 24. **Dependencies.** Are third-party libraries scanned for known vulnerabilities and updated?
 25. **Review.** Has someone who understands the PHI data flow reviewed the change?
