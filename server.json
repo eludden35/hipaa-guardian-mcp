@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.eludden35/hipaa-guardian-mcp",
+  "title": "HIPAA Guardian",
+  "description": "Reference guidance on HIPAA for coding agents building healthcare software. Runs locally.",
+  "repository": {
+    "url": "https://github.com/eludden35/hipaa-guardian-mcp",
+    "source": "github"
+  },
+  "version": "3.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "hipaa-guardian-mcp",
+      "version": "3.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

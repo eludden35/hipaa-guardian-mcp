@@ -66,7 +66,58 @@ Each topic is also available as a Markdown resource at `hipaa://topics/<id>`, fo
 
 ## Install
 
-The server is not on npm yet, so run it from a clone. It needs Node.js 22 or newer.
+The server needs Node.js 22 or newer. It runs on your machine over stdio and makes no network requests.
+
+> The first npm release has not been published yet. Until it is, use [Run from a clone](#run-from-a-clone).
+
+Every client below runs the same command: `npx -y hipaa-guardian-mcp`.
+
+**Claude Code**
+
+```bash
+claude mcp add hipaa-guardian -- npx -y hipaa-guardian-mcp
+```
+
+**Claude Desktop**
+
+Add this to `claude_desktop_config.json` (Settings, then Developer, then Edit Config), and restart the app:
+
+```json
+{
+  "mcpServers": {
+    "hipaa-guardian": {
+      "command": "npx",
+      "args": ["-y", "hipaa-guardian-mcp"]
+    }
+  }
+}
+```
+
+**Cursor**
+
+Add the same `mcpServers` block to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project.
+
+**VS Code**
+
+Add this to `.vscode/mcp.json` in your workspace:
+
+```json
+{
+  "servers": {
+    "hipaa-guardian": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "hipaa-guardian-mcp"]
+    }
+  }
+}
+```
+
+**Other clients**
+
+Any client that can start a stdio server works. Give it the command `npx` with the arguments `-y hipaa-guardian-mcp`.
+
+### Run from a clone
 
 ```bash
 git clone https://github.com/eludden35/hipaa-guardian-mcp.git
@@ -75,26 +126,15 @@ npm ci
 npm run build
 ```
 
-Then point your MCP client at `dist/index.js`, using the absolute path to your clone.
-
-**Claude Code**
+Then use `node` as the command and the absolute path to `dist/index.js` as its argument. For example, in Claude Code:
 
 ```bash
 claude mcp add hipaa-guardian -- node /absolute/path/to/hipaa-guardian-mcp/dist/index.js
 ```
 
-**Claude Desktop and other clients that use an `mcpServers` config**
+### Check that it works
 
-```json
-{
-  "mcpServers": {
-    "hipaa-guardian": {
-      "command": "node",
-      "args": ["/absolute/path/to/hipaa-guardian-mcp/dist/index.js"]
-    }
-  }
-}
-```
+Ask your agent to "list the HIPAA Guardian topics". It should call `list_topics` and show 23 topics.
 
 ## Development
 
@@ -113,18 +153,14 @@ content/
   topics.json     id, title, summary, review date and sources for each topic
   <id>.md         one Markdown file per topic
 test/
+scripts/
+  check-release.mjs   checks that a tag, package.json and server.json agree
+server.json       metadata for the MCP Registry
 ```
 
 stdout carries the protocol stream, so nothing in `src/` may write to it. A test runs the built server and fails if any stdout line is not JSON-RPC.
 
-### Adding or changing a topic
-
-1. Edit `content/<id>.md`, or add a new file that starts with a `# ` heading.
-2. Update the entry in `content/topics.json`. Set `lastReviewed` to the date you checked the text against its sources, and list those sources.
-3. Add new topics to the table above.
-4. Run `npm test`.
-
-The tests fail if a topic has no sources, if a new topic has no review date, or if a review date is more than a year old.
+To add or change a topic, or to cut a release, see [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Reporting a content error
 

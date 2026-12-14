@@ -7,6 +7,12 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    ignore:
+      # The Node.js types follow the oldest Node.js version the package
+      # supports (see "engines" in package.json), so that code cannot use
+      # an API that version lacks. Raise them together, by hand.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
