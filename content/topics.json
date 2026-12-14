@@ -177,6 +177,115 @@
         { "label": "91 FR 74848 (2026 Privacy Rule final rule)", "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce" },
         { "label": "HHS: 2026 final rule page", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/changes-support-coordinated-care-individual-engagement-reduce-regulatory-burdens-final-rule.html" }
       ]
+    },
+    {
+      "id": "business-associate-agreements",
+      "title": "Business associate agreements",
+      "summary": "When a BAA is required, what it must contain and may allow, what is left to negotiation, and the transition rule for existing agreements.",
+      "lastReviewed": "2026-12-14",
+      "sources": [
+        { "label": "45 CFR 164.504 (business associate contracts at (e))", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.504" },
+        { "label": "45 CFR 164.314 (Security Rule organizational requirements)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.314" },
+        { "label": "45 CFR 164.502 (business associates at (a)(3), (a)(4) and (e))", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.502" },
+        { "label": "HHS: Business Associate Contracts (sample provisions)", "url": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html" },
+        { "label": "HHS: Direct Liability of Business Associates", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/factsheet/index.html" },
+        { "label": "78 FR 5566 (2013 Omnibus Rule; business associate by definition at 5598)", "url": "https://www.federalregister.gov/documents/2013/01/25/2013-01073/modifications-to-the-hipaa-privacy-security-enforcement-and-breach-notification-rules-under-the" },
+        { "label": "91 FR 74848 (2026 Privacy Rule final rule)", "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce" }
+      ]
+    },
+    {
+      "id": "patient-access",
+      "title": "The right of access",
+      "summary": "What individuals can get, the deadlines and fee rules before and after 19 July 2027, third-party apps, and how to build for access requests.",
+      "lastReviewed": "2026-12-14",
+      "sources": [
+        { "label": "45 CFR 164.524 (access of individuals to PHI)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.524" },
+        { "label": "91 FR 74848 (2026 Privacy Rule final rule)", "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce" },
+        { "label": "91 FR 74848, full text on govinfo", "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23429.htm" },
+        { "label": "HHS: Individuals' Right under HIPAA to Access their Health Information", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/access/index.html" },
+        { "label": "HHS: The access right, health apps and APIs", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/access-right-health-apps-apis/index.html" },
+        { "label": "45 CFR Part 171 (information blocking)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-D/part-171" }
+      ]
+    },
+    {
+      "id": "audit-logging",
+      "title": "Audit logging",
+      "summary": "What the Security Rule requires of audit logs, what to record, keeping PHI out of them, integrity, retention and review.",
+      "lastReviewed": "2026-12-14",
+      "sources": [
+        { "label": "45 CFR 164.312 (audit controls at (b))", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312" },
+        { "label": "45 CFR 164.308 (activity review and log-in monitoring)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308" },
+        { "label": "45 CFR 164.316 (documentation retention)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.316" },
+        { "label": "45 CFR 164.528 (accounting of disclosures)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.528" },
+        { "label": "NIST SP 800-66 Rev. 2: Implementing the HIPAA Security Rule", "url": "https://csrc.nist.gov/pubs/sp/800/66/r2/final" }
+      ]
+    },
+    {
+      "id": "test-data-and-environments",
+      "title": "Test data and non-production environments",
+      "summary": "Why non-production systems get no exemption, and how to use synthetic or de-identified data instead of production PHI.",
+      "lastReviewed": "2026-12-14",
+      "sources": [
+        { "label": "45 CFR 164.514 (de-identification and limited data sets)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.514" },
+        { "label": "45 CFR 164.502 (de-identified information at (d); minimum necessary at (b))", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.502" },
+        { "label": "HHS: Guidance Regarding Methods for De-identification of PHI", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html" }
+      ]
+    },
+    {
+      "id": "third-party-sdks-and-tracking",
+      "title": "Third-party SDKs and tracking technologies",
+      "summary": "Why analytics, pixels and SDKs can disclose PHI, what HHS and the FTC have said, and how to inventory and control them.",
+      "lastReviewed": "2026-12-14",
+      "sources": [
+        { "label": "HHS: Use of Online Tracking Technologies by HIPAA Covered Entities and Business Associates", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/hipaa-online-tracking/index.html" },
+        { "label": "16 CFR Part 318 (FTC Health Breach Notification Rule)", "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-318" },
+        { "label": "FTC: enforcement action against GoodRx (2023)", "url": "https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising" },
+        { "label": "FTC: proposed order against Premom (2023)", "url": "https://www.ftc.gov/news-events/news/press-releases/2023/05/ovulation-tracking-app-premom-will-be-barred-sharing-health-data-advertising-under-proposed-ftc" }
+      ]
+    },
+    {
+      "id": "ai-and-llm",
+      "title": "AI and large language models",
+      "summary": "BAAs with model providers, permitted uses of PHI, prompts and logs, agents and tools, and AI coding assistants.",
+      "lastReviewed": "2026-12-14",
+      "sources": [
+        { "label": "45 CFR 164.502 (business associates, minimum necessary, de-identified information)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.502" },
+        { "label": "HHS: Privacy Rule guidance on Business Associates", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html" },
+        { "label": "HHS: Guidance on HIPAA and Cloud Computing", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html" },
+        { "label": "45 CFR 164.514 (de-identification)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.514" },
+        { "label": "45 CFR 92.210 (nondiscrimination in patient care decision support tools)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-92/subpart-C/section-92.210" }
+      ]
+    },
+    {
+      "id": "non-hipaa-health-data",
+      "title": "Health data outside HIPAA",
+      "summary": "What applies to health apps that HIPAA does not cover: the FTC Act, the FTC Health Breach Notification Rule, state consumer health data laws and platform rules.",
+      "lastReviewed": "2026-12-14",
+      "sources": [
+        { "label": "16 CFR Part 318 (FTC Health Breach Notification Rule)", "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-318" },
+        { "label": "89 FR 47028 (2024 amendments to the Health Breach Notification Rule)", "url": "https://www.federalregister.gov/documents/2024/05/30/2024-10855/health-breach-notification-rule" },
+        { "label": "FTC: Health Breach Notification Rule", "url": "https://www.ftc.gov/legal-library/browse/rules/health-breach-notification-rule" },
+        { "label": "Washington Attorney General: My Health My Data Act", "url": "https://www.atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy" },
+        { "label": "Chapter 19.373 RCW (Washington My Health My Data Act)", "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.373&full=true" },
+        { "label": "NRS Chapter 603A (Nevada)", "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-603A.html" }
+      ]
+    },
+    {
+      "id": "regulatory-watch",
+      "title": "Regulatory watch",
+      "summary": "Recent, pending and unsettled changes: the 2026 Privacy Rule final rule, the proposed Security Rule overhaul, the vacated 2024 rule and others, with dates.",
+      "lastReviewed": "2026-12-14",
+      "sources": [
+        { "label": "91 FR 74848 (2026 Privacy Rule final rule)", "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce" },
+        { "label": "HHS: 2026 final rule page", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/changes-support-coordinated-care-individual-engagement-reduce-regulatory-burdens-final-rule.html" },
+        { "label": "90 FR 898 (2025 proposed rule to strengthen the Security Rule)", "url": "https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information" },
+        { "label": "89 FR 32976 (2024 reproductive health care privacy rule)", "url": "https://www.federalregister.gov/documents/2024/04/26/2024-08503/hipaa-privacy-rule-to-support-reproductive-health-care-privacy" },
+        { "label": "HHS: HIPAA and Reproductive Health (status after the court's order)", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/reproductive-health/index.html" },
+        { "label": "89 FR 12472 (2024 final rule on substance use disorder records, 42 CFR Part 2)", "url": "https://www.federalregister.gov/documents/2024/02/16/2024-02544/confidentiality-of-substance-use-disorder-sud-patient-records" },
+        { "label": "89 FR 47028 (2024 amendments to the Health Breach Notification Rule)", "url": "https://www.federalregister.gov/documents/2024/05/30/2024-10855/health-breach-notification-rule" },
+        { "label": "HHS: Use of Online Tracking Technologies by HIPAA Covered Entities and Business Associates", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/hipaa-online-tracking/index.html" },
+        { "label": "45 CFR 102.3 (inflation-adjusted penalty table)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-102/section-102.3" }
+      ]
     }
   ]
 }

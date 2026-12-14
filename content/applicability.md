@@ -65,4 +65,4 @@ Being outside HIPAA does not mean having no obligations. Consumer health data is
 * **Section 5 of the FTC Act** prohibits unfair or deceptive practices. The FTC has used it against health apps that shared user data with advertisers contrary to what they told users.
 * **State laws** cover consumer health data. Washington's My Health My Data Act and California's Confidentiality of Medical Information Act are two examples.
 
-Check these before concluding that an app has no health privacy duties.
+Check these before concluding that an app has no health privacy duties. The `non-hipaa-health-data` topic covers them.

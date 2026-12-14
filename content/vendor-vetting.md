@@ -16,7 +16,7 @@ If a vendor that would handle PHI will not sign a business associate agreement, 
 
 ## 3. Does the BAA contain the required terms?
 
-A BAA must (164.504(e)(2), 164.314(a)(2)):
+The `business-associate-agreements` topic covers the agreement in detail. A BAA must (164.504(e)(2), 164.314(a)(2)):
 
 * set out the permitted and required uses and disclosures of PHI;
 * bar any use or disclosure the agreement or the law does not allow;

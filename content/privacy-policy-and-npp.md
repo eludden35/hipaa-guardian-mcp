@@ -42,7 +42,7 @@ A final rule published on 19 November 2026 (91 FR 74848) changes the NPP. It tak
 * requires the contact's email address as well as telephone number;
 * requires the notice to explain the right to get copies of records at limited cost or, in some cases, free of charge, and to direct an electronic copy to a person the individual designates.
 
-If you build software that displays the NPP or collects acknowledgments for covered entities, plan for these changes.
+If you build software that displays the NPP or collects acknowledgments for covered entities, plan for these changes. The `regulatory-watch` topic lists the rule's other changes.
 
 ## Website and app privacy policy
 

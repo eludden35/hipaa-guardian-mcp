@@ -41,6 +41,14 @@ All three are read-only.
 | `penalties` | Civil penalty tiers with current amounts, state enforcement and criminal liability |
 | `validation-and-audits` | Why there is no HIPAA certification, who enforces the rules, and how audits are used |
 | `privacy-policy-and-npp` | The HIPAA Notice of Privacy Practices, and what a privacy policy should cover |
+| `business-associate-agreements` | When a BAA is required, what it must contain, and what is left to negotiation |
+| `patient-access` | The right of access, before and after the July 2027 changes, and how to build for it |
+| `audit-logging` | What to record, keeping PHI out of logs, integrity, retention and review |
+| `test-data-and-environments` | Synthetic and de-identified data, and keeping PHI out of non-production systems |
+| `third-party-sdks-and-tracking` | Analytics, pixels and SDKs that can disclose PHI, and how to control them |
+| `ai-and-llm` | Model providers as business associates, prompts and logs, agents and coding assistants |
+| `non-hipaa-health-data` | The FTC and state rules for health apps that HIPAA does not cover |
+| `regulatory-watch` | Recent, pending and unsettled rule changes, with dates |
 
 ### Resources
 

@@ -143,9 +143,11 @@ What was confirmed how:
 
 ### PR 3: new topics (phase 5)
 
-Add the topics listed under "New topics" below.
+Status: done.
 
-Done when: each new topic is in the manifest, cited, and covered by the tests.
+The eight topics listed under "New topics" below are in the manifest with sources and review dates, in the README, and covered by the tests. The existing topics link to them.
+
+Confirmed from secondary sources only: the projected July 2027 date for the Security Rule final action, and the details of the Nevada law. State laws other than Washington's were not read directly.
 
 ### PR 4: release (phase 6)
 

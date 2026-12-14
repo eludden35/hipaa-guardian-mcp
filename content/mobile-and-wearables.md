@@ -49,6 +49,8 @@ Analytics, advertising, crash reporting and session replay SDKs can send PHI to 
 * Inventory every SDK in the app and what it collects.
 * Scrub PHI from crash reports and analytics events before they leave the device.
 
+See the `third-party-sdks-and-tracking` topic.
+
 ## 7. Wearables and sensors
 
 * **Encrypt data between the wearable and the phone,** and use the platform's pairing and bonding rather than a custom scheme.
