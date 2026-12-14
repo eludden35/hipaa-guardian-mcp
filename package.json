@@ -1,6 +1,7 @@
 {
   "name": "hipaa-guardian-mcp",
   "version": "3.0.0",
+  "mcpName": "io.github.eludden35/hipaa-guardian-mcp",
   "description": "MCP server that gives coding agents HIPAA guidance for building healthcare software",
   "license": "MIT",
   "type": "module",
@@ -9,7 +10,8 @@
   },
   "files": [
     "dist",
-    "content"
+    "content",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=22"
